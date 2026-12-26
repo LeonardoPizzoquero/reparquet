@@ -1,0 +1,30 @@
+# reparquet
+
+> Makes Parquet files smaller without losing a row, by finding the row order and the column encodings that compress best.
+> The output is an ordinary Zstandard Parquet file. The original is never changed.
+
+## Use it when
+
+- a Parquet file is written once and read or stored many times;
+- the order of the rows does not matter (otherwise add --keep-order).
+
+Do not use it on files that must stay sorted for fast filters, or as a step of a pipeline that runs every minute.
+
+## Command
+
+reparquet FILE... [-o OUTPUT] [--level 1-22] [--keep-order] [--row-group-rows N] [--chunk-rows N] [--force] [--json]
+
+- default output: FILE with the extension .small.parquet; an existing output needs --force
+- --json prints one object per file: file, output, rows, bytes_before, bytes_after, copied, row_orders, encodings, seconds
+- exit code: 0 every file worked, 1 some failed, 2 the command is wrong
+- time: about a second for 50 thousand rows, about two minutes for three million rows with 19 columns
+
+## Library (Rust)
+
+reparquet::shrink(input, output, &Options) -> Result<Report, Error>
+reparquet::plan(&RecordBatch, &Options) -> Result<Plan, Error>, reparquet::reorder(&RecordBatch, order)
+
+## More
+
+- README.md: results on real tables and limits
+- AGENTS.md: how to work on the code
