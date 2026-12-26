@@ -1,0 +1,65 @@
+[project]
+name = "reparquet"
+dynamic = ["version"]
+description = "Makes Parquet files smaller without losing a row: finds the row order and the column encodings that compress best."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+keywords = ["parquet", "compression", "arrow", "columnar", "data-engineering", "ai-agents"]
+authors = [{ name = "Leonardo Pizzoquero" }]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Rust",
+  "Topic :: Database",
+  "Topic :: System :: Archiving :: Compression",
+  "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13", "pyarrow>=18", "duckdb>=1.1"]
+
+[project.urls]
+Homepage = "https://github.com/LeonardoPizzoquero/reparquet"
+Repository = "https://github.com/LeonardoPizzoquero/reparquet"
+Issues = "https://github.com/LeonardoPizzoquero/reparquet/issues"
+
+[project.scripts]
+reparquet = "reparquet.cli:main"
+
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[tool.maturin]
+manifest-path = "python/Cargo.toml"
+python-source = "python"
+module-name = "reparquet._reparquet"
+strip = true
+
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["python"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "B", "UP", "SIM", "C4", "PT", "RUF", "PL"]
+ignore = ["PLR2004"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["PLR2004"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["python/reparquet"]
+strict = true
+warn_unreachable = true

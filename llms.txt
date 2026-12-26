@@ -19,6 +19,12 @@ reparquet FILE... [-o OUTPUT] [--level 1-22] [--keep-order] [--row-group-rows N]
 - exit code: 0 every file worked, 1 some failed, 2 the command is wrong
 - time: about a second for 50 thousand rows, about two minutes for three million rows with 19 columns
 
+## Library (Python)
+
+pip install reparquet
+reparquet.shrink(source, target=None, *, level=9, keep_order=False, row_group_rows=1048576, chunk_rows=None) -> Report
+Report: path, rows, bytes_before, bytes_after, saving, copied, row_orders, encodings. It replaces an existing target.
+
 ## Library (Rust)
 
 reparquet::shrink(input, output, &Options) -> Result<Report, Error>

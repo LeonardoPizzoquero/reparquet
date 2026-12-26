@@ -53,11 +53,12 @@ O PyArrow e o DuckDB leram todos os resultados e encontraram as mesmas linhas, e
 
 ## Instalação
 
-Com o Rust 1.88 ou mais novo:
-
 ```console
-cargo install --git https://github.com/LeonardoPizzoquero/reparquet
+pip install reparquet          # ou: uvx reparquet pedidos.parquet
 ```
+
+As [versões](https://github.com/LeonardoPizzoquero/reparquet/releases) têm o programa sozinho, sem Python. Com o Rust 1.88 ou
+mais novo: `cargo install --git https://github.com/LeonardoPizzoquero/reparquet`.
 
 ## Uso
 
@@ -69,7 +70,16 @@ reparquet pedidos.parquet --keep-order         # as linhas ficam onde estão
 reparquet pedidos.parquet --json               # um objeto JSON por arquivo, para scripts e agentes
 ```
 
-Como biblioteca:
+Em Python:
+
+```python
+import reparquet
+
+report = reparquet.shrink("pedidos.parquet", "menor.parquet")
+print(f"{report.saving:.0%} menor")
+```
+
+Em Rust:
 
 ```rust
 let report = reparquet::shrink("pedidos.parquet", "menor.parquet", &reparquet::Options::default())?;

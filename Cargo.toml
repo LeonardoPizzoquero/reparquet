@@ -1,15 +1,30 @@
-[package]
-name = "reparquet"
+[workspace]
+members = ["python"]
+
+[workspace.package]
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
 authors = ["Leonardo Pizzoquero"]
 license = "MIT"
 repository = "https://github.com/LeonardoPizzoquero/reparquet"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[package]
+name = "reparquet"
 description = "Makes Parquet files smaller without losing a row: finds the row order and the column encodings that compress best"
 keywords = ["parquet", "compression", "arrow", "columnar", "cli"]
 categories = ["compression", "command-line-utilities"]
 include = ["src/**", "tests/**", "Cargo.toml", "README.md", "LICENSE"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
 
 [dependencies]
 arrow = { version = "60.3", default-features = false }
@@ -17,9 +32,8 @@ arrow-row = "60.3"
 parquet = { version = "60.3", default-features = false, features = ["arrow", "zstd", "snap", "flate2-rust_backend", "lz4", "brotli"] }
 rayon = "1.10"
 
-[lints.rust]
-unsafe_code = "forbid"
-missing_docs = "warn"
+[lints]
+workspace = true
 
 [profile.release]
 codegen-units = 1
