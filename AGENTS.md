@@ -5,7 +5,7 @@ To **use** reparquet as a tool, read [`llms.txt`](llms.txt) and the [skill](skil
 
 ## Project in one paragraph
 
-reparquet rewrites a Parquet file so that it is smaller. It is a Rust library with a command. It searches for the row
+reparquet rewrites a Parquet file so that it is smaller. It is a Rust library with a command and Python bindings. It searches for the row
 order and the column encodings that compress best, measures the candidates with the real writer, and checks the new file
 against the old one before it keeps it.
 
@@ -14,8 +14,10 @@ against the old one before it keeps it.
 | Command | What it checks |
 |---|---|
 | `cargo fmt --all --check` | formatting |
-| `cargo clippy --all-targets -- -D warnings` | lint |
-| `cargo test --release` | tests; far slower without `--release` |
+| `cargo clippy --workspace --all-targets -- -D warnings` | lint |
+| `cargo test --release` | Rust tests; far slower without `--release` |
+| `pip install -e ".[dev]"` then `pytest` | Python tests; install again after a change in Rust |
+| `ruff check . && ruff format --check . && mypy` | Python lint, formatting, types |
 | `python tests/other_readers.py PROGRAM` | PyArrow and DuckDB see the same rows (needs `pyarrow` and `duckdb`) |
 
 The release profile links slowly. For local work, set `CARGO_PROFILE_RELEASE_LTO=off` and
@@ -34,6 +36,7 @@ The release profile links slowly. For local work, set `CARGO_PROFILE_RELEASE_LTO
 | `src/plan.rs` | which orders are tried and which one wins |
 | `src/file.rs` | chunks, writing, and the check of the new file |
 | `src/cli.rs` | the command |
+| `python/` | bindings, Python API and their tests |
 
 ## Conventions
 

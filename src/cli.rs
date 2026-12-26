@@ -1,7 +1,6 @@
 //! The command: `reparquet orders.parquet`.
 use std::io::Write;
 use std::path::{Path, PathBuf};
-use std::process::ExitCode;
 use std::time::Instant;
 
 use crate::{Options, Report, shrink};
@@ -38,23 +37,23 @@ struct Command {
     json: bool,
 }
 
-/// Run the command with these arguments, without the name of the program.
-pub fn run(arguments: impl IntoIterator<Item = String>, out: &mut dyn Write, err: &mut dyn Write) -> ExitCode {
+/// Run the command with these arguments, without the name of the program, and return its exit code.
+pub fn run(arguments: impl IntoIterator<Item = String>, out: &mut dyn Write, err: &mut dyn Write) -> u8 {
     let arguments: Vec<String> = arguments.into_iter().collect();
     let asked = |short: &str, long: &str| arguments.iter().any(|a| a == short || a == long);
     if arguments.is_empty() || asked("-h", "--help") {
         let _ = out.write_all(HELP.as_bytes());
-        return ExitCode::SUCCESS;
+        return 0;
     }
     if asked("-V", "--version") {
         let _ = writeln!(out, "reparquet {}", env!("CARGO_PKG_VERSION"));
-        return ExitCode::SUCCESS;
+        return 0;
     }
     let command = match parse(arguments) {
         Ok(command) => command,
         Err(message) => {
             let _ = writeln!(err, "reparquet: {message}");
-            return ExitCode::from(2);
+            return 2;
         }
     };
     let mut failed = false;
@@ -73,7 +72,7 @@ pub fn run(arguments: impl IntoIterator<Item = String>, out: &mut dyn Write, err
             }
         }
     }
-    ExitCode::from(u8::from(failed))
+    u8::from(failed)
 }
 
 fn one(file: &Path, command: &Command) -> Result<(PathBuf, Report), String> {

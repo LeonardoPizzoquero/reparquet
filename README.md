@@ -53,11 +53,12 @@ PyArrow and DuckDB read every result and found the same rows, and PyArrow read t
 
 ## Install
 
-With Rust 1.88 or later:
-
 ```console
-cargo install --git https://github.com/LeonardoPizzoquero/reparquet
+pip install reparquet          # or: uvx reparquet orders.parquet
 ```
+
+The [releases](https://github.com/LeonardoPizzoquero/reparquet/releases) have the program alone, without Python. With Rust 1.88
+or later: `cargo install --git https://github.com/LeonardoPizzoquero/reparquet`.
 
 ## Use
 
@@ -69,7 +70,16 @@ reparquet orders.parquet --keep-order         # the rows stay where they are
 reparquet orders.parquet --json               # one JSON object per file, for scripts and agents
 ```
 
-As a library:
+From Python:
+
+```python
+import reparquet
+
+report = reparquet.shrink("orders.parquet", "small.parquet")
+print(f"{report.saving:.0%} smaller")
+```
+
+From Rust:
 
 ```rust
 let report = reparquet::shrink("orders.parquet", "small.parquet", &reparquet::Options::default())?;

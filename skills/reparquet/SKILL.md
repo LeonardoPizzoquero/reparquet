@@ -20,4 +20,4 @@ description: Shrink Parquet files without losing a row. Use when someone wants s
 `--level 19` is slower and a little smaller. If the program runs out of memory, lower `--chunk-rows` (for example
 `--chunk-rows 500000`).
 
-Install: `cargo install --git https://github.com/LeonardoPizzoquero/reparquet`
+Install: `pip install reparquet`, or run it once with `uvx reparquet data.parquet --json`.
